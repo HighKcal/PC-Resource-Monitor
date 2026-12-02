@@ -11,9 +11,8 @@
     <RootNamespace>PcMonitor</RootNamespace>
     <AssemblyName>PcResourceMonitor</AssemblyName>
     <StartupObject>PcMonitor.App</StartupObject>
-    <!-- 제품 권한 manifest와 일반 권한 검증용 manifest를 빌드 속성으로 선택한다. -->
+    <!-- 정식 제품은 관리자 권한 manifest를 사용한다. -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationManifest Condition="'$(ValidationAsInvoker)' == 'true'">validation.manifest</ApplicationManifest>
     <SelfContained>true</SelfContained>
     <DebuggerSupport>false</DebuggerSupport>
     <SatelliteResourceLanguages>ko;en</SatelliteResourceLanguages>
