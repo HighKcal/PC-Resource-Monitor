@@ -43,13 +43,21 @@ Windows에서 실행 중인 프로세스가 내 PC에서 평소보다 CPU나 메
 | C와 WPF 연결 | [Engine.cs](src/wpf/Engine.cs) · [bridge.c](src/wpf/native/bridge.c) | C#이 네이티브 DLL의 `bridge_collect`를 호출해 한 회차를 수집하고 `bridge_notification_click`으로 클릭한 알림 기록을 가져옵니다. |
 | 알림 클릭과 상세 화면 | [WindowController.cs](src/wpf/WindowController.cs) · [MainWindow.xaml.cs](src/wpf/MainWindow.xaml.cs) | `Navigate`가 클릭한 프로세스를 선택하고 `RenderProcessAnalysis`가 당시 기록과 현재 표본을 각각의 카드에 표시합니다. |
 
-## 소스에서 빌드하고 시험하기
+## 저장소 구성
+
+| 위치 | 내용 |
+| --- | --- |
+| `src/` | 현재 제품 C·WPF 소스와 화면 리소스, SQLite 원본 |
+| `bin/win-x64/` | Windows x64 실행 파일, DLL, 런타임과 배포 라이선스 |
+| `build.ps1`, `tools/BuildSupport.ps1` | 제품 빌드 진입점과 공통 빌드 함수 |
+| `licenses/` | 제품에 동봉하는 런타임 라이선스와 제3자 고지 |
+
+## 소스에서 빌드하기
 
 Windows x64에서 Visual Studio 또는 Build Tools의 **C++를 사용한 데스크톱 개발**, Windows SDK, x64 .NET 10 SDK가 필요합니다. 첫 빌드에는 NuGet 연결 또는 런타임 팩이 들어 있는 패키지 캐시가 필요합니다. 저장소 루트에서 PowerShell로 실행하세요.
 
 ```powershell
 .\build.ps1
-.\test.ps1 -SkipBuild
 ```
 
-첫 명령은 `bin/win-x64/`에 실행물을 만들고, 두 번째 명령은 방금 빌드한 제품으로 대표 회귀 20종을 실행합니다. 시험 결과는 `.test-results/`에 저장됩니다.
+이 명령은 `bin/win-x64/`에 실행 파일·DLL·런타임·라이선스를 만들고, 중간 빌드 파일은 `.build/`에 저장합니다. 배포 단위는 `bin/win-x64/` 폴더 전체입니다.

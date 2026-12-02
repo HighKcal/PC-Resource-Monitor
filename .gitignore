@@ -34,6 +34,13 @@
 .build/
 .test-results/
 
+# 제품 저장소에 포함하지 않는 로컬 시험·SDK 고지
+/tests/
+/src/tests/
+/test.ps1
+/src/wpf/validation.manifest
+/licenses/dotnet-sdk-*.txt
+
 # 저장소에 동봉하는 Windows x64 실행 파일과 DLL
 !/bin/win-x64/*.exe
 !/bin/win-x64/**/*.dll
