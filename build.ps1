@@ -19,4 +19,10 @@ Invoke-Checked $dotnet @('publish', (Join-Path $sourceRoot 'wpf/PcResourceMonito
     '--artifacts-path', (Join-Path $workRoot 'managed'), '-p:ValidationAsInvoker=false',
     '-p:DebugType=None', '-p:DebugSymbols=false', '-p:IncludeSymbols=false', '-o', $productRoot, '--nologo')
 Copy-Item -LiteralPath (Join-Path $nativeRoot 'MonitorBridge.dll') -Destination (Join-Path $productRoot 'MonitorBridge.dll') -Force
+# 런타임을 함께 배포하므로 해당 라이선스와 제3자 고지도 제품 출력에 포함한다.
+$licenseRoot = Join-Path $productRoot 'licenses'
+New-Item -ItemType Directory -Path $licenseRoot -Force | Out-Null
+foreach ($license in @('dotnet-runtime-LICENSE.txt', 'dotnet-runtime-ThirdPartyNotices.txt', 'windowsdesktop-runtime-LICENSE.txt')) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot ('licenses/' + $license)) -Destination (Join-Path $licenseRoot $license) -Force
+}
 Write-Host "Built: $(Join-Path $productRoot 'PcResourceMonitor.exe')"
