@@ -2,7 +2,7 @@
 
 Windows에서 실행 중인 프로세스가 내 PC에서 평소보다 CPU나 메모리를 많이 쓰는 상태가 이어지면 알림을 받을 수 있습니다. 알림을 누르면 어느 프로세스가 평소 상한을 얼마나 넘었는지, 지금은 얼마나 쓰고 있는지 확인할 수 있습니다.
 
-**[Windows x64 다운로드 · PC-Resource-Monitor-win-x64.zip](https://github.com/HighKcal/PC-Resource-Monitor/releases/download/team-submission-2026-11-23/PC-Resource-Monitor-win-x64.zip)**
+**[Windows x64 다운로드 · PC-Resource-Monitor-win-x64.zip](https://github.com/HighKcal/PC-Resource-Monitor/releases/latest/download/PC-Resource-Monitor-win-x64.zip)**
 
 예를 들어 백그라운드 동기화 프로그램의 RAM 알림을 누르면, 해당 프로세스가 계속 실행 중일 때 상세 화면에서 이름과 RAM 기록을 볼 수 있습니다. **당시 구간 평균**이 1.2 GB이고 **당시 평소 상한**이 0.8 GB라면, 그 구간에는 상한보다 평균 0.4 GB 더 썼습니다. 같은 화면의 **현재 RAM**이 0.6 GB라면 마지막 측정 시각에는 이미 당시 상한 아래로 내려온 것입니다.
 
