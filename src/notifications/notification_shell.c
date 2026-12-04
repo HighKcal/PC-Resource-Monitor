@@ -221,7 +221,11 @@ void notification_shell_init(NotificationShell *shell, HWND owner, UINT callback
     shell->callback_message = callback_message;
     shell->taskbar_created_message = RegisterWindowMessageW(L"TaskbarCreated");
     shell->shell_window = GetShellWindow();
-    shell->icon = LoadIconW(NULL, IDI_APPLICATION);
+    /* 고정된 창 아이콘을 빌려 쓴다. 소유 창이 트레이보다 오래 유지하며 여기서는 해제하지 않는다.
+     * 창 아이콘을 지정하지 않은 호출자는 기존 Windows 기본 아이콘을 사용한다. */
+    shell->icon = (HICON)SendMessageW(owner, WM_GETICON, ICON_SMALL, 0);
+    if (!shell->icon) shell->icon = (HICON)SendMessageW(owner, WM_GETICON, ICON_BIG, 0);
+    if (!shell->icon) shell->icon = LoadIconW(NULL, IDI_APPLICATION);
     shell->last_event_icon_id = IDLE_ICON_ID;
     add_icon(shell, IDLE_ICON_ID);
 }

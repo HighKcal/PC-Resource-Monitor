@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:PcMonitor"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="내 PC 자원 모니터" Width="1440" Height="784" MinWidth="660" MinHeight="520"
-        WindowStyle="None" ResizeMode="CanResize" Background="#F1F4F1"
+        Icon="Assets/app-icon.ico" WindowStyle="None" ResizeMode="CanResize" Background="#F1F4F1"
         FontFamily="pack://application:,,,/Assets/#Noto Sans KR" Foreground="#172D2C"
         TextOptions.TextRenderingMode="Grayscale"
         UseLayoutRounding="True" SnapsToDevicePixels="True" SizeChanged="OnWindowSizeChanged">
@@ -106,7 +106,7 @@
     <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition x:Name="PageHeaderRow" Height="74"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Border Grid.Row="0" Background="#152D30">
       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal" Margin="26,0,0,0"><Image Source="Assets/wave.png" Width="24" Height="24"/><TextBlock Text="내 PC 자원 모니터" Foreground="#E5F1EB" FontSize="15" Margin="14,0,0,0"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="26,0,0,0"><Image Source="Assets/app-icon.png" Width="24" Height="24"/><TextBlock Text="내 PC 자원 모니터" Foreground="#E5F1EB" FontSize="15" Margin="14,0,0,0"/></StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
           <Button Style="{StaticResource TitleButton}" Click="OnMinimize" AutomationProperties.Name="최소화"><Image Source="Assets/min.png" Width="19" Height="19"/></Button>
           <Button Style="{StaticResource TitleButton}" Click="OnMaximize" AutomationProperties.Name="최대화 / 복원"><Image Source="Assets/max.png" Width="17" Height="17"/></Button>
