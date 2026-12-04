@@ -32,8 +32,9 @@ typedef struct {
     uint64_t requested, shown, clicked, rejected, quiet;
 } NotificationShellStats;
 
-/* 소유 GUI 스레드에서 생성·사용·종료한다. owner는 빌린 창 핸들이고 icon은
- * LoadIcon으로 얻은 공유 시스템 아이콘이다. 트레이 등록은 destroy에서 정리한다. */
+/* 소유 GUI 스레드에서 생성·사용·종료한다. owner와 창의 고정 icon은 빌리며 destroy까지
+ * 유효해야 한다. 창 아이콘이 없으면 공유 시스템 아이콘을 쓴다. icon은 해제하지 않고
+ * 트레이 등록만 destroy에서 정리한다. 사용 중 창 아이콘을 교체하지 않는다. */
 typedef struct {
     HWND owner, shell_window;
     HICON icon;

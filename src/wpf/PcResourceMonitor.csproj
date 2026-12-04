@@ -13,12 +13,14 @@
     <StartupObject>PcMonitor.App</StartupObject>
     <!-- 정식 제품은 관리자 권한 manifest를 사용한다. -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <SelfContained>true</SelfContained>
     <DebuggerSupport>false</DebuggerSupport>
     <SatelliteResourceLanguages>ko;en</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\*.ico" />
     <Resource Include="Assets\*.otf;Assets\*.ttf" />
     <None Update="Assets\*-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
